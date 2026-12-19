@@ -1,0 +1,8 @@
+{
+  "name": "csv-preflight",
+  "version": "1.0.0",
+  "description": "A private-by-default CSV structure checker that runs in your browser.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

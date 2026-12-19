@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check CSV headers, row widths, blank records, duplicate data, and quoting issues without uploading the file.">
+  <meta name="theme-color" content="#102018">
+  <title>CSV Preflight · Check Before You Import</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/csv.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header><a class="brand" href="#top"><span class="mark">CSV</span> CSV Preflight</a><span class="privacy">Your file stays on this device</span></header>
+    <section class="intro" id="top"><p class="eyebrow">DATA QUALITY CHECK</p><h1>Catch CSV problems before they reach your spreadsheet or database.</h1><p>Check headers, row widths, blank records, duplicate rows, and basic quoting errors. No file is uploaded.</p></section>
+    <section class="panel upload-panel">
+      <div class="section-title"><div><p class="eyebrow">STEP 01</p><h2>Choose a CSV file</h2></div></div>
+      <input id="file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" hidden>
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Choose a CSV file or drop it here"><span class="upload-icon">↑</span><strong>Drop a file here or choose a file</strong><small>UTF-8 CSV · up to 20 MB · processed locally</small></div>
+      <label class="delimiter-label">Delimiter<select id="delimiter"><option value="auto">Auto-detect</option><option value=",">Comma ,</option><option value=";">Semicolon ;</option><option value="tab">Tab</option><option value="|">Pipe |</option></select></label>
+      <p class="privacy-note">Private by design: the app reads the selected file in your browser. It has no upload endpoint or analytics.</p>
+      <p id="status" class="status" role="status" aria-live="polite">Choose a file to start the preflight check.</p>
+    </section>
+    <section class="report-section"><div class="section-title"><div><p class="eyebrow">STEP 02</p><h2>Review the report</h2></div><div class="actions"><button id="copy-report" class="secondary-button" type="button" disabled>Copy JSON</button><button id="download-report" class="primary-button" type="button" disabled>Download report</button></div></div><div id="report" class="report"></div></section>
+    <footer><p>Preflight checks structure, not meaning. It cannot tell whether a value is accurate, whether dates are interpreted as intended by another application, or whether the data matches your business rules.</p></footer>
+  </main>
+</body>
+</html>
