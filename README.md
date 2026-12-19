@@ -2,7 +2,7 @@
 
 A small CSV structure checker that runs entirely in your browser. It is designed for the moment before you import an export into a spreadsheet, database, or another tool.
 
-**[Open CSV Preflight](https://zinxblaze.github.io/csv-preflight/)**
+**[Open CSV Preflight](https://csv-preflight-orq.pages.dev/)**
 
 ## Checks
 
