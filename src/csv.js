@@ -119,15 +119,17 @@
       const parsed = parseCsv(text.slice(0, 65536), delimiter);
       const useful = parsed.rows.filter((row) => row.cells.some((cell) => cell.trim() !== ""));
       const widths = useful.map((row) => row.cells.length);
-      const width = widths.length ? Math.max(...widths) : 1;
-      const consistent = widths.filter((n) => n === width).length;
-      return { delimiter, width, consistency: consistent / Math.max(1, widths.length), sampleRows: widths.length };
+      // Score agreement with the header before width. A long note full
+      // of punctuation should never outweigh a consistent table.
+      const width = widths[0] || 1;
+      const matches = widths.filter((n) => n === width).length;
+      return {
+        delimiter, width,
+        agreement: width > 1 ? matches / widths.length : 0,
+        errors: parsed.diagnostics.length,
+      };
     });
-    scores.sort((a, b) => {
-      const aScore = a.width > 1 ? a.width * 10 + a.consistency + Math.min(a.sampleRows, 10) / 100 : 0;
-      const bScore = b.width > 1 ? b.width * 10 + b.consistency + Math.min(b.sampleRows, 10) / 100 : 0;
-      return bScore - aScore;
-    });
+    scores.sort((a, b) => b.agreement - a.agreement || a.errors - b.errors || b.width - a.width);
     return scores[0].delimiter;
   }
 

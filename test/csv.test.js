@@ -45,3 +45,9 @@ test("reports empty files and blank records without treating a final newline as 
   assert.equal(report.recordCount, 3);
   assert.equal(report.blankRows, 1);
 });
+
+test("punctuation in a single note cannot dominate delimiter detection", () => {
+  const report = analyzeCsv("id;note\n1;red,green,blue,yellow\n2;plain");
+  assert.equal(report.delimiter, ";");
+  assert.equal(report.errors, 0);
+});

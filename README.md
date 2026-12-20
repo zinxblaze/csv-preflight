@@ -41,3 +41,5 @@ This is a structural preflight, not a full CSV validator or data-quality platfor
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Auto-detection favors rows that match the header width. For single-column files, irregular headers or ties, choose the delimiter manually and check the preview.
